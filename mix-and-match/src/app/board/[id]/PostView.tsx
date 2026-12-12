@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { PortfolioViewer } from "@/components/PortfolioViewer";
 import { TopBar } from "@/components/TopBar";
 import { MODE_LABEL } from "@/lib/board";
 import { getShop } from "@/lib/data";
@@ -16,6 +18,8 @@ export function PostView() {
   const router = useRouter();
   const { posts, ready, acceptOffer, deletePost, showToast } = useApp();
   const post = posts.find((p) => p.id === id);
+  const [viewer, setViewer] = useState<{ shopId: string; index: number } | null>(null);
+  const viewerShop = viewer ? getShop(viewer.shopId) : null;
 
   if (!ready) return <TopBar title="กระทู้" />;
   if (!post) {
@@ -140,6 +144,26 @@ export function PostView() {
                     {post.mode === "bid" && i === 0 && !accepted && <span className={styles.best}>ราคาดีสุด</span>}
                   </div>
                   <p className={styles.offerMsg}>{o.message}</p>
+                  {shop.portfolio.length > 0 && (
+                    <div className={styles.portfolio}>
+                      <p className={styles.portfolioTitle}>
+                        <Icon name="images" size={14} /> ตัวอย่างงานของร้าน ({shop.portfolio.length})
+                      </p>
+                      <div className={styles.portfolioRail}>
+                        {shop.portfolio.map((w, wi) => (
+                          <button
+                            key={w.image + wi}
+                            className={styles.work}
+                            onClick={() => setViewer({ shopId: shop.id, index: wi })}
+                            aria-label={`ดูงาน ${w.title}`}
+                          >
+                            <Image src={w.image} alt="" fill sizes="88px" />
+                            <span>{w.title}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className={styles.offerFoot}>
                     <div>
                       <strong>{baht(o.price)}</strong>
@@ -168,6 +192,15 @@ export function PostView() {
           </ul>
         )}
       </section>
+
+      {viewer && viewerShop && (
+        <PortfolioViewer
+          shopName={viewerShop.name}
+          items={viewerShop.portfolio}
+          start={viewer.index}
+          onClose={() => setViewer(null)}
+        />
+      )}
 
       {post.mine && (
         <section className={styles.section}>

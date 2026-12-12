@@ -45,6 +45,17 @@ export interface Shop {
   chatUrl: string;
   /** รับตัดชุดตามแบบที่ลูกค้าออกแบบเอง */
   acceptsCustom: boolean;
+  /** ตัวอย่างผลงานที่ร้านเคยทำ (แสดงตอนเสนอรับทำชุด custom) */
+  portfolio: PortfolioItem[];
+}
+
+export interface PortfolioItem {
+  image: string;
+  title: string;
+  detail: string;
+  material: string;
+  price: number;
+  days: number;
 }
 
 export const CATEGORY_LABEL: Record<Category, string> = {
@@ -79,6 +90,12 @@ export const shops: Shop[] = [
     responseTime: "ตอบภายใน 10 นาที",
     chatUrl: "https://line.me/",
     acceptsCustom: true,
+    portfolio: [
+      { image: "/images/products/knit-poncho.jpg", title: "ปอนโชถักมือตามสั่ง", detail: "ลูกค้าส่งรูปแบบจาก IG มา ร้านเลือกไหมพรมโทนครีมและถักชายพู่ให้ยาวขึ้นตามที่ขอ", material: "Acrylic Knit", price: 690, days: 7 },
+      { image: "/images/products/sage-shirt.jpg", title: "เชิ้ตลินินสีเสจ ทรงโอเวอร์ไซส์", detail: "ตัดตามสัดส่วนลูกค้า เพิ่มความยาวแขน 3 ซม. และเปลี่ยนกระดุมเป็นกะลา", material: "Linen 55% Cotton 45%", price: 650, days: 10 },
+      { image: "/images/products/pleated-skirt.jpg", title: "กระโปรงพลีทเอวสูง", detail: "พลีทอัดถาวร ซักแล้วไม่หาย ขอบเอวยางยืดด้านหลังเพื่อให้ใส่สบาย", material: "Polyester", price: 520, days: 8 },
+      { image: "/images/banners/rack.jpg", title: "ชุดยูนิฟอร์มร้านคาเฟ่ 12 ตัว", detail: "งานสั่งตัดจำนวนมาก โทนเอิร์ธโทน ปักโลโก้ร้านที่อก", material: "Cotton Twill", price: 4800, days: 21 },
+    ],
   },
   {
     id: "denim-day",
@@ -91,6 +108,10 @@ export const shops: Shop[] = [
     responseTime: "ตอบภายใน 30 นาที",
     chatUrl: "https://line.me/",
     acceptsCustom: false,
+    portfolio: [
+      { image: "/images/products/dark-jeans.jpg", title: "ยีนส์ทรงกระบอกตามสัดส่วน", detail: "แก้เอวและความยาวขาให้พอดีตัว เย็บด้ายส้มแบบวินเทจ", material: "Denim 13oz", price: 990, days: 10 },
+      { image: "/images/banners/denim.jpg", title: "รีเมคยีนส์เก่าเป็นกระเป๋า", detail: "นำยีนส์ 3 ตัวของลูกค้ามาต่อเป็นกระเป๋าโท้ท", material: "Denim", price: 450, days: 5 },
+    ],
   },
   {
     id: "rosy-dress",
@@ -103,6 +124,12 @@ export const shops: Shop[] = [
     responseTime: "ตอบภายใน 1 ชม.",
     chatUrl: "https://line.me/",
     acceptsCustom: true,
+    portfolio: [
+      { image: "/images/products/purple-dress.jpg", title: "เดรสเปิดไหล่ไปงานแต่ง", detail: "ลูกค้าออกแบบด้วย AI ในแอป ร้านปรับช่วงอกให้กระชับและเพิ่มซับใน", material: "Stretch Satin", price: 1590, days: 12 },
+      { image: "/images/products/red-maxi.jpg", title: "แม็กซี่เดรสชีฟองถ่ายพรีเวดดิ้ง", detail: "กระโปรงบาน 4 ชั้น พลิ้วเวลาเดิน ส่งตัวอย่างผ้าให้ลูกค้าเลือกก่อนตัด", material: "Chiffon", price: 2190, days: 14 },
+      { image: "/images/products/blue-wrap-dress.jpg", title: "เดรสป้ายทริปทะเล", detail: "ผ้าเรยอนแห้งเร็ว ผูกเอวปรับได้ ใส่ได้หลายไซส์", material: "Rayon", price: 990, days: 7 },
+      { image: "/images/products/floral-dress.jpg", title: "เดรสลายดอกตามผ้าลูกค้า", detail: "ลูกค้าส่งผ้าลายดอกมาเอง ร้านตัดเป็นเดรสคอวีตามแบบที่ AI วาด", material: "ผ้าของลูกค้า", price: 750, days: 9 },
+    ],
   },
   {
     id: "black-label",
@@ -115,6 +142,11 @@ export const shops: Shop[] = [
     responseTime: "ตอบภายใน 15 นาที",
     chatUrl: "https://line.me/",
     acceptsCustom: true,
+    portfolio: [
+      { image: "/images/products/print-tee.jpg", title: "สกรีนเสื้อลายออกแบบเอง", detail: "พิมพ์ DTG ภาพสีเต็ม ขั้นต่ำ 1 ตัว ส่งไฟล์ภาพจาก AI มาได้เลย", material: "Cotton 100%", price: 390, days: 4 },
+      { image: "/images/products/leather-jacket.jpg", title: "แจ็กเก็ตหนังปักชื่อ", detail: "ปักชื่อและโลโก้ด้านหลัง เปลี่ยนซิปเป็นสีเงินตามที่ลูกค้าขอ", material: "PU Leather", price: 2290, days: 14 },
+      { image: "/images/banners/tees.jpg", title: "เสื้อทีมงานอีเวนต์ 30 ตัว", detail: "สกรีนหน้า-หลัง 6 สี คละไซส์ S–XL", material: "Cotton 100%", price: 7500, days: 10 },
+    ],
   },
 ];
 

@@ -246,6 +246,56 @@
   color: $ink-2;
 }
 
+.portfolio {
+  margin-top: 12px;
+}
+
+.portfolioTitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.portfolioRail {
+  @include hide-scrollbar;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -14px;
+  padding: 0 14px;
+}
+
+.work {
+  @include press;
+  position: relative;
+  flex: 0 0 88px;
+  aspect-ratio: 3 / 4;
+  border-radius: $radius-s;
+  overflow: hidden;
+  background: $surface;
+
+  img {
+    object-fit: cover;
+  }
+
+  span {
+    @include line-clamp(2);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 6px 5px;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: left;
+    color: $white;
+    background: linear-gradient(transparent, rgba($black, 0.75));
+  }
+}
+
 .offerFoot {
   display: flex;
   align-items: center;

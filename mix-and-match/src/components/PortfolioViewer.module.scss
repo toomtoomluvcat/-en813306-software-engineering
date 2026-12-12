@@ -1,0 +1,164 @@
+@use "tokens" as *;
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: $app-max;
+  display: flex;
+  flex-direction: column;
+  background: $black;
+  color: $white;
+  animation: fade 0.2s ease;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px 12px 16px;
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+
+  small {
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba($white, 0.12);
+  }
+}
+
+.track {
+  @include hide-scrollbar;
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  min-height: 0;
+}
+
+.media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.caption {
+  padding: 16px 16px calc(44px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba($black, 0.9) 20%);
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  dt {
+    font-size: 11px;
+    opacity: 0.55;
+  }
+
+  dd {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  div:nth-child(2) dd {
+    color: $pink;
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 40%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba($white, 0.15);
+  color: $white;
+
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.prev {
+  left: 8px;
+}
+
+.next {
+  right: 8px;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+
+  button {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba($white, 0.35);
+    transition: width 0.2s ease;
+  }
+
+  .dotOn {
+    width: 18px;
+    background: $pink;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
