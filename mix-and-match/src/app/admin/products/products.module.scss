@@ -1,0 +1,113 @@
+@use "tokens" as *;
+
+.list {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+}
+
+.img {
+  position: relative;
+  width: 64px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: $radius-s;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.name {
+  font-weight: 500;
+  line-height: 1.35;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: $warning;
+}
+
+.out {
+  color: $danger;
+  font-weight: 500;
+}
+
+.waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: $pink-soft;
+  color: $pink;
+  font-weight: 600;
+}
+
+.restock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  input {
+    width: 52px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: $radius-s;
+    border: 1px solid $line;
+    text-align: right;
+    outline: none;
+
+    &:focus {
+      border-color: $black;
+    }
+  }
+
+  button {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: $surface;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .btnHot {
+    background: $black;
+    color: $white;
+  }
+}

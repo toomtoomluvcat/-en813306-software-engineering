@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { useApp } from "@/lib/store";
 import { Icon } from "./Icon";
 import styles from "./AppShell.module.scss";
 
@@ -18,8 +17,6 @@ const TABS = [
 const NAV_ROUTES = ["/", "/explore", "/try-on", "/board", "/profile", "/wishlist", "/notifications"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { toast } = useApp();
-
   return (
     <div className={styles.stage}>
       <div className={styles.app}>
@@ -29,13 +26,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Suspense>
           <BottomNav />
         </Suspense>
-
-        {toast && (
-          <div className={styles.toast} role="status">
-            <Icon name="check-circle" weight="fill" size={20} />
-            {toast}
-          </div>
-        )}
       </div>
     </div>
   );

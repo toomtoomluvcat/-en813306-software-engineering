@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kanit } from "next/font/google";
-import { AppShell } from "@/components/AppShell";
+import { Toast } from "@/components/Toast";
 import { AppProvider } from "@/lib/store";
 import "./globals.scss";
 
@@ -29,7 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="th" className={kanit.variable}>
       <body>
         <AppProvider>
-          <AppShell>{children}</AppShell>
+          {children}
+          <Toast />
         </AppProvider>
       </body>
     </html>

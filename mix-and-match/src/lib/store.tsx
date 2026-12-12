@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { type CustomPost, type Offer, seedPosts } from "./board";
-import { getProduct, shops } from "./data";
+import { getProduct, type Product, shops } from "./data";
 import type { Body } from "./fit";
 
 export interface CartItem {
@@ -44,7 +44,23 @@ export interface Consent {
   grantedAt: number;
 }
 
+export interface SaleRecord {
+  id: string;
+  shopId: string;
+  /** รหัสชุดที่ลูกค้าส่งมาในแชต (ไม่บังคับ) */
+  lookCode?: string;
+  amount: number;
+  /** ร้านตอบว่าเป็นออเดอร์ที่ได้เพิ่มเพราะระบบลองชุด */
+  extra: boolean;
+  createdAt: number;
+}
+
 interface Persisted {
+  /** ร้านที่กำลังดูในหลังร้าน (ต้นแบบ: สลับร้านได้เพื่อสาธิต) */
+  adminShopId: string;
+  /** สต็อกที่ร้านเติมเพิ่ม key = `${productId}|${size}` */
+  restocks: Record<string, number>;
+  sales: SaleRecord[];
   cart: CartItem[];
   favorites: string[];
   pins: SizePin[];
@@ -59,6 +75,9 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 // ค่าว่างสำหรับ render แรก (ทั้งฝั่งเซิร์ฟเวอร์) — ห้ามมีค่าที่เปลี่ยนตามเวลา
 const empty = (): Persisted => ({
+  adminShopId: "mint-closet",
+  restocks: {},
+  sales: [],
   cart: [],
   favorites: [],
   pins: [],
@@ -116,6 +135,16 @@ interface Store extends Persisted {
 
   toast: string | null;
   showToast: (msg: string) => void;
+
+  // ---- หลังร้าน ----
+  setAdminShop: (shopId: string) => void;
+  /** สินค้าพร้อมสต็อกล่าสุด (รวมที่ร้านเติม) */
+  live: (p: Product) => Product;
+  /** ร้านเติมสต็อก → แจ้งเตือนลูกค้าที่ปักหมุดไซส์นี้ไว้ คืนจำนวนคนที่ได้รับแจ้ง */
+  restockSize: (productId: string, size: string, qty: number) => number;
+  addOffer: (postId: string, offer: Omit<Offer, "id" | "createdAt">) => void;
+  recordSale: (s: Omit<SaleRecord, "id" | "createdAt">) => void;
+  removeSale: (id: string) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -234,22 +263,77 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [state.pins],
   );
 
-  const simulateRestock = useCallback(
-    (pinId: string) => {
-      const pin = state.pins.find((p) => p.id === pinId);
-      if (!pin) return;
-      const product = getProduct(pin.productId);
-      setState((s) => ({ ...s, pins: s.pins.map((p) => (p.id === pinId ? { ...p, restocked: true } : p)) }));
-      notify({
-        kind: "restock",
-        title: `ไซส์ ${pin.size} กลับมาแล้ว!`,
-        body: `${product?.name ?? "สินค้า"} ที่คุณปักหมุดไว้ มีของแล้ว รีบสั่งก่อนหมด`,
-        href: `/products/${pin.productId}`,
-        image: product?.image,
-      });
+  const restockSize = useCallback(
+    (productId: string, size: string, qty: number) => {
+      const product = getProduct(productId);
+      const waiting = state.pins.filter((p) => p.productId === productId && p.size === size && !p.restocked);
+      setState((s) => ({
+        ...s,
+        restocks: { ...s.restocks, [`${productId}|${size}`]: (s.restocks[`${productId}|${size}`] ?? 0) + qty },
+        pins: s.pins.map((p) => (p.productId === productId && p.size === size && !p.restocked ? { ...p, restocked: true } : p)),
+      }));
+      if (waiting.length > 0) {
+        notify({
+          kind: "restock",
+          title: `ไซส์ ${size} กลับมาแล้ว!`,
+          body: `${product?.name ?? "สินค้า"} ที่คุณปักหมุดไว้ มีของแล้ว รีบสั่งก่อนหมด`,
+          href: `/products/${productId}`,
+          image: product?.image,
+        });
+      }
+      return waiting.length;
     },
     [state.pins, notify],
   );
+
+  const simulateRestock = useCallback(
+    (pinId: string) => {
+      const pin = state.pins.find((p) => p.id === pinId);
+      if (pin) restockSize(pin.productId, pin.size, 3);
+    },
+    [state.pins, restockSize],
+  );
+
+  const live = useCallback(
+    (p: Product): Product => {
+      const r = state.restocks;
+      if (!p.sizes.some((sz) => r[`${p.id}|${sz.label}`])) return p;
+      return { ...p, sizes: p.sizes.map((sz) => ({ ...sz, stock: sz.stock + (r[`${p.id}|${sz.label}`] ?? 0) })) };
+    },
+    [state.restocks],
+  );
+
+  const setAdminShop = useCallback((shopId: string) => setState((s) => ({ ...s, adminShopId: shopId })), []);
+
+  const addOffer = useCallback(
+    (postId: string, o: Omit<Offer, "id" | "createdAt">) => {
+      const post = state.posts.find((p) => p.id === postId);
+      const offer: Offer = { ...o, id: uid(), createdAt: Date.now() };
+      setState((s) => ({
+        ...s,
+        posts: s.posts.map((x) => (x.id === postId ? { ...x, offers: [...x.offers, offer] } : x)),
+      }));
+      const shop = shops.find((sh) => sh.id === o.shopId);
+      if (post?.mine) {
+        notify({
+          kind: "offer",
+          title: `${shop?.name ?? "ร้านค้า"} เสนอรับทำชุดของคุณ`,
+          body: `฿${o.price.toLocaleString()} · เสร็จใน ${o.days} วัน — "${post.title}"`,
+          href: `/board/${postId}`,
+          image: post.image,
+        });
+      }
+    },
+    [state.posts, notify],
+  );
+
+  const recordSale = useCallback((r: Omit<SaleRecord, "id" | "createdAt">) => {
+    setState((s) => ({ ...s, sales: [{ ...r, id: uid(), createdAt: Date.now() }, ...s.sales] }));
+  }, []);
+
+  const removeSale = useCallback((id: string) => {
+    setState((s) => ({ ...s, sales: s.sales.filter((x) => x.id !== id) }));
+  }, []);
 
   const markAllRead = useCallback(() => {
     setState((s) => ({ ...s, notifications: s.notifications.map((n) => ({ ...n, read: true })) }));
@@ -361,8 +445,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       deleteMyData,
       toast,
       showToast,
+      setAdminShop,
+      live,
+      restockSize,
+      addOffer,
+      recordSale,
+      removeSale,
     }),
-    [state, ready, body, personPhoto, addToCart, updateQty, removeFromCart, checkout, toggleFavorite, isPinned, togglePin, simulateRestock, markAllRead, markRead, createPost, acceptOffer, deletePost, grantConsent, deleteMyData, toast, showToast],
+    [state, ready, body, personPhoto, addToCart, updateQty, removeFromCart, checkout, toggleFavorite, isPinned, togglePin, simulateRestock, markAllRead, markRead, createPost, acceptOffer, deletePost, grantConsent, deleteMyData, toast, showToast, setAdminShop, live, restockSize, addOffer, recordSale, removeSale],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

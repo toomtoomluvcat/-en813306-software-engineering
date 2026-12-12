@@ -1,0 +1,162 @@
+@use "tokens" as *;
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: $radius-s;
+  overflow: hidden;
+  background: $surface;
+
+  img {
+    object-fit: cover;
+  }
+
+  @media (max-width: 699px) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.aiTag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.bid {
+  background: $black;
+  color: $white;
+}
+
+.ask {
+  background: $surface;
+}
+
+.direct {
+  background: $pink-soft;
+  color: $pink;
+}
+
+.prompt {
+  font-size: 13px;
+  color: $ink-2;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  dt {
+    font-size: 11px;
+    color: $ink-3;
+  }
+
+  dd {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: $radius-s;
+  background: $surface;
+
+  :global(.input) {
+    background: $white;
+  }
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sent,
+.won {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: $radius-s;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.sent {
+  background: $surface;
+  color: $ink-2;
+}
+
+.won {
+  background: $pink-soft;
+  color: $black;
+  font-weight: 500;
+
+  > span {
+    color: $pink;
+  }
+}

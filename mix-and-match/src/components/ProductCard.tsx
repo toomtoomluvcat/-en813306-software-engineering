@@ -8,8 +8,9 @@ import { useApp } from "@/lib/store";
 import { Icon } from "./Icon";
 import styles from "./ProductCard.module.scss";
 
-export function ProductCard({ product, wide }: { product: Product; wide?: boolean }) {
-  const { favorites, toggleFavorite, showToast, ready } = useApp();
+export function ProductCard({ product: base, wide }: { product: Product; wide?: boolean }) {
+  const { favorites, toggleFavorite, showToast, ready, live } = useApp();
+  const product = live(base);
   const fav = ready && favorites.includes(product.id);
   const shop = getShop(product.shopId);
   const soldOutSizes = product.sizes.filter((s) => s.stock === 0).length;

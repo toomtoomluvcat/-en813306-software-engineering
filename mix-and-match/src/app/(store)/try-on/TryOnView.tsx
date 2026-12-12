@@ -34,7 +34,7 @@ function readQuota() {
 
 export function TryOnView() {
   const params = useSearchParams();
-  const { personPhoto, setPersonPhoto, consent, body, setBody, addToCart, showToast } = useApp();
+  const { personPhoto, setPersonPhoto, consent, body, setBody, addToCart, showToast, live } = useApp();
   const [modelId, setModelId] = useState<string | null>(null);
   const [picked, setPicked] = useState<Product[]>(() => {
     const p = getProduct(params.get("product") ?? "");
@@ -109,7 +109,7 @@ export function TryOnView() {
   };
 
   const fitBody = body ?? (model ? { bust: model.bust, waist: model.waist, hip: model.hip } : null);
-  const suggestions = fitBody ? picked.map((p) => ({ p, fit: summarizeFit(p, fitBody) })) : [];
+  const suggestions = fitBody ? picked.map(live).map((p) => ({ p, fit: summarizeFit(p, fitBody) })) : [];
 
   return (
     <main className={styles.page}>

@@ -15,10 +15,10 @@ import { useApp } from "@/lib/store";
 import styles from "./product.module.scss";
 
 export function ProductView({ id }: { id: string }) {
-  const product = getProduct(id)!;
-  const shop = getShop(product.shopId)!;
   const router = useRouter();
-  const { addToCart, favorites, toggleFavorite, isPinned, togglePin, showToast, body, ready } = useApp();
+  const { addToCart, favorites, toggleFavorite, isPinned, togglePin, showToast, body, ready, live } = useApp();
+  const product = live(getProduct(id)!);
+  const shop = getShop(product.shopId)!;
   const firstInStock = product.sizes.find((s) => s.stock > 0)?.label ?? null;
   const [size, setSize] = useState<string | null>(firstInStock);
   const [showBody, setShowBody] = useState(false);

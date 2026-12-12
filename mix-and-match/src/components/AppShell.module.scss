@@ -78,33 +78,3 @@
   }
 }
 
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(#{$nav-h} + 20px);
-  transform: translateX(-50%);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: calc(#{$app-max} - 32px);
-  width: max-content;
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: $black;
-  color: $white;
-  font-size: 14px;
-  box-shadow: $shadow;
-  animation: toast-in 0.25s ease;
-
-  span {
-    color: $pink;
-  }
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 12px);
-  }
-}

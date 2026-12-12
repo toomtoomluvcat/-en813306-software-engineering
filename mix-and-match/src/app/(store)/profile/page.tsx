@@ -19,6 +19,7 @@ export default function ProfilePage() {
     { href: "/board", icon: "magic-wand", label: "กระทู้ออกแบบของฉัน", count: myPosts },
     { href: "/notifications", icon: "bell", label: "แจ้งเตือน" },
     { href: "/try-on#size", icon: "ruler", label: "สัดส่วนของฉัน" },
+    { href: "/admin", icon: "storefront", label: "สำหรับร้านค้า: เข้าหลังร้าน" },
   ];
 
   return (

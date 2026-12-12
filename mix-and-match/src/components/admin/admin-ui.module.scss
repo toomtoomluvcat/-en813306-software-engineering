@@ -1,0 +1,433 @@
+@use "tokens" as *;
+
+$bp: 900px;
+
+/* ---------- page layout ---------- */
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    @media (min-width: $bp) {
+      font-size: 28px;
+    }
+  }
+
+  p {
+    font-size: 13px;
+    color: $ink-3;
+  }
+}
+
+.headTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.segment {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: $white;
+  border: 1px solid $line;
+
+  button {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: $ink-2;
+  }
+
+  .segOn {
+    background: $black;
+    color: $white;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @media (min-width: $bp) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+.cols2 {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: $bp) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.cols2even {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: $bp) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  min-width: 0;
+  padding: 16px;
+  border-radius: $radius;
+  background: $white;
+  border: 1px solid $line;
+
+  @media (min-width: $bp) {
+    padding: 20px;
+  }
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    width: 100%;
+    font-size: 12px;
+    color: $ink-3;
+    margin-top: -6px;
+  }
+}
+
+.linkBtn {
+  font-size: 13px;
+  color: $pink;
+  font-weight: 500;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: $ink-3;
+}
+
+/* ---------- stat tile ---------- */
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: $radius;
+  background: $white;
+  border: 1px solid $line;
+
+  @media (min-width: $bp) {
+    padding: 18px;
+  }
+}
+
+.tileHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: $ink-2;
+}
+
+.tileIcon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: $black;
+  color: $pink;
+  flex-shrink: 0;
+}
+
+.tileValue {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 4px;
+
+  @media (min-width: $bp) {
+    font-size: 28px;
+  }
+}
+
+.delta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 500;
+
+  small {
+    font-weight: 400;
+    color: $ink-3;
+  }
+}
+
+.up {
+  color: $success;
+}
+
+.down {
+  color: $danger;
+}
+
+.tileHint {
+  font-size: 12px;
+  color: $ink-3;
+}
+
+/* ---------- chart ---------- */
+.chart {
+  position: relative;
+}
+
+.chartTools {
+  position: absolute;
+  top: -40px;
+  right: 0;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.gridLine {
+  stroke: $line;
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: $ink-3;
+  stroke-width: 1;
+}
+
+.axisY {
+  fill: $ink-3;
+  font-size: 11px;
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.axisX {
+  fill: $ink-3;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.bar {
+  fill: $black;
+}
+
+.barOn {
+  fill: $pink;
+}
+
+.tooltip {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: $radius-s;
+  background: $black;
+  color: $white;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: $shadow;
+
+  small {
+    opacity: 0.7;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+/* ---------- table ---------- */
+.tableWrap {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    position: sticky;
+    top: 0;
+    background: $white;
+    font-weight: 500;
+    color: $ink-3;
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid $line;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 6px;
+    border-bottom: 1px solid $line;
+    vertical-align: middle;
+  }
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- funnel ---------- */
+.funnel {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.funnelLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+
+  strong {
+    font-weight: 600;
+  }
+
+  small {
+    color: $ink-3;
+  }
+}
+
+.funnelTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: $surface;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: $black;
+  }
+}
+
+/* ---------- misc ---------- */
+.meter {
+  height: 10px;
+  border-radius: 999px;
+  background: $surface;
+  overflow: hidden;
+  margin: 8px 0 6px;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: $pink;
+  }
+}
+
+.badgeLow {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: $surface;
+  color: $ink-3;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.thumb {
+  position: relative;
+  width: 40px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: $surface;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.prodCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+
+  span {
+    @include line-clamp(2);
+    line-height: 1.35;
+  }
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: $ink-3;
+}
+
+.skeleton {
+  height: 120px;
+  border-radius: $radius;
+  background: linear-gradient(100deg, $white 30%, $surface 50%, $white 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}

@@ -1,0 +1,242 @@
+@use "tokens" as *;
+
+$side-w: 248px;
+$bp: 900px;
+
+.shell {
+  min-height: 100dvh;
+  background: $surface;
+  color: $black;
+
+  @media (min-width: $bp) {
+    display: grid;
+    grid-template-columns: $side-w 1fr;
+  }
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+
+  span {
+    color: $pink;
+  }
+
+  small {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    color: $ink-3;
+    letter-spacing: 0;
+  }
+}
+
+.switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid $line;
+  background: $white;
+  cursor: pointer;
+
+  select {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    border: none;
+    background: none;
+    font-weight: 500;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+  }
+}
+
+.avatar {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+/* ---------- desktop sidebar ---------- */
+.sidebar {
+  display: none;
+
+  @media (min-width: $bp) {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 16px;
+    background: $white;
+    border-right: 1px solid $line;
+  }
+}
+
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: $radius-s;
+    font-size: 14px;
+    color: $ink-2;
+
+    &:hover {
+      background: $surface;
+    }
+  }
+
+  .active {
+    background: $black;
+    color: $white;
+
+    &:hover {
+      background: $black;
+    }
+
+    > span:first-child {
+      color: $pink;
+    }
+  }
+
+  b {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: $pink;
+    color: $white;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.viewStore {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: $radius-s;
+  font-size: 13px;
+  color: $ink-2;
+  border: 1px solid $line;
+}
+
+/* ---------- main ---------- */
+.main {
+  min-width: 0;
+}
+
+.mobileHead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $line;
+
+  .switcher {
+    max-width: 200px;
+  }
+
+  @media (min-width: $bp) {
+    display: none;
+  }
+}
+
+.content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 16px calc(#{$nav-h} + 24px + env(safe-area-inset-bottom));
+
+  @media (min-width: $bp) {
+    padding: 32px 32px 48px;
+  }
+}
+
+/* ---------- mobile bottom nav ---------- */
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: calc(#{$nav-h} + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: $white;
+  border-top: 1px solid $line;
+
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    color: $ink-3;
+  }
+
+  .active {
+    color: $black;
+    font-weight: 500;
+
+    > span:first-child {
+      color: $pink;
+    }
+  }
+
+  b {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 6px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: $pink;
+    color: $white;
+    font-size: 10px;
+    font-weight: 600;
+    border: 2px solid $white;
+  }
+
+  @media (min-width: $bp) {
+    display: none;
+  }
+}
