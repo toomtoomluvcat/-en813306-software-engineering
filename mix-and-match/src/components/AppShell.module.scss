@@ -19,12 +19,16 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: $ink-2;
+    color: rgba($white, 0.6);
+
+    > span {
+      color: $pink;
+    }
 
     p {
       font-weight: 600;
       font-size: 18px;
-      color: $black;
+      color: $white;
     }
 
     small {
@@ -42,7 +46,7 @@
   overflow-x: clip;
 
   @media (min-width: 520px) {
-    box-shadow: 0 0 0 1px $line, 0 20px 60px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   }
 }
 
