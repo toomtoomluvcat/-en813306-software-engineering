@@ -6,37 +6,6 @@
   justify-content: center;
 }
 
-// บนจอใหญ่: แสดงเป็นกรอบมือถือกลางจอ — เว็บนี้แสดงผลระดับมือถือเท่านั้น
-.desktopNote {
-  display: none;
-
-  @media (min-width: 900px) {
-    position: fixed;
-    left: calc(50% - #{$app-max} / 2 - 280px);
-    top: 50%;
-    transform: translateY(-50%);
-    width: 220px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: rgba($white, 0.6);
-
-    > span {
-      color: $pink;
-    }
-
-    p {
-      font-weight: 600;
-      font-size: 18px;
-      color: $white;
-    }
-
-    small {
-      font-size: 13px;
-    }
-  }
-}
-
 .app {
   position: relative;
   width: 100%;

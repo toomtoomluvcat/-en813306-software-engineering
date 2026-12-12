@@ -22,12 +22,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={styles.stage}>
-      <aside className={styles.desktopNote} aria-hidden>
-        <Icon name="device-mobile" weight="duotone" size={40} />
-        <p>Mix &amp; Match ออกแบบมาสำหรับมือถือ</p>
-        <small>เปิดบนโทรศัพท์เพื่อประสบการณ์ที่ดีที่สุด</small>
-      </aside>
-
       <div className={styles.app}>
         {children}
 
