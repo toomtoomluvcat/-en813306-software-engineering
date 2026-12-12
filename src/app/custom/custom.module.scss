@@ -1,0 +1,195 @@
+@use "tokens" as *;
+
+.page {
+  padding-bottom: 32px;
+}
+
+.section {
+  padding: 16px 16px 0;
+}
+
+.ideas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.idea {
+  @include press;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: $radius-s;
+  background: $surface;
+  font-size: 12px;
+  color: $ink-2;
+  text-align: left;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: $ink-2;
+  margin: 14px 0 8px;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  @include press;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid $line;
+}
+
+.swatchOn {
+  box-shadow: 0 0 0 2px $white, 0 0 0 4px $black;
+}
+
+.loadingGrid,
+.designs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.loadingGrid span {
+  aspect-ratio: 3 / 4;
+  border-radius: $radius;
+  background: linear-gradient(100deg, $surface 30%, $pink-soft 50%, $surface 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.pickHint {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.designs {
+  margin-top: 8px;
+}
+
+.design {
+  @include press;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: $radius;
+  overflow: hidden;
+  border: 3px solid transparent;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.designOn {
+  border-color: $pink;
+}
+
+.aiTag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+}
+
+.check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $pink;
+  color: $white;
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 11px;
+  color: $ink-3;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+  border-top: 8px solid $surface;
+  padding-top: 20px;
+}
+
+.h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mode {
+  @include press;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px;
+  border-radius: $radius;
+  border: 1.5px solid $line;
+  text-align: left;
+
+  strong {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  small {
+    font-size: 11px;
+    color: $ink-3;
+  }
+}
+
+.modeOn {
+  border-color: $black;
+
+  > span:first-child {
+    color: $pink;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}

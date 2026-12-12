@@ -1,0 +1,178 @@
+@use "tokens" as *;
+
+.page {
+  padding-bottom: 24px;
+}
+
+.header {
+  height: $top-h;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+
+  h1 {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px 16px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  small {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: $ink-3;
+
+    span {
+      color: #06c755;
+    }
+  }
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $black;
+  color: $pink;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 16px;
+  padding: 14px 0;
+  border-radius: $radius;
+  background: $surface;
+  text-align: center;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  div + div {
+    border-left: 1px solid $line;
+  }
+
+  strong {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.menu {
+  list-style: none;
+  margin-top: 12px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid $line;
+  }
+
+  span:nth-child(2) {
+    flex: 1;
+    font-size: 15px;
+  }
+
+  b {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: $pink;
+    color: $white;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.caret {
+  color: $ink-3;
+}
+
+.block {
+  padding: 20px 16px 0;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid $line;
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+
+  > span:last-child {
+    font-weight: 600;
+  }
+}
+
+.data {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: $ink-2;
+  }
+
+  b {
+    font-weight: 500;
+    color: $black;
+  }
+}
