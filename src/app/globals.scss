@@ -1,0 +1,246 @@
+@use "tokens" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --white: #{$white};
+  --black: #{$black};
+  --pink: #{$pink};
+  --pink-soft: #{$pink-soft};
+  --line: #{$line};
+  --surface: #{$surface};
+  --ink-2: #{$ink-2};
+  --ink-3: #{$ink-3};
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-kanit), system-ui, sans-serif;
+  font-weight: 400;
+  color: $black;
+  background: #e9e9ea;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- ปุ่ม ---------- */
+.btn {
+  @include press;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+.btn-primary {
+  background: $black;
+  color: $white;
+}
+
+.btn-accent {
+  background: $pink;
+  color: $white;
+}
+
+.btn-outline {
+  background: $white;
+  color: $black;
+  border: 1.5px solid $black;
+}
+
+.btn-ghost {
+  background: $surface;
+  color: $black;
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- ชิป ---------- */
+.chip {
+  @include press;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid $line;
+  background: $white;
+  font-size: 13px;
+  white-space: nowrap;
+
+  &.is-active {
+    background: $black;
+    border-color: $black;
+    color: $white;
+  }
+}
+
+/* ---------- ฟอร์ม ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  > span {
+    font-size: 13px;
+    color: $ink-2;
+    font-weight: 500;
+  }
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: $radius-s;
+  border: 1px solid $line;
+  background: $white;
+  font-size: 15px;
+  outline: none;
+
+  &:focus {
+    border-color: $black;
+  }
+}
+
+textarea.input {
+  height: auto;
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* ---------- ตัวช่วย ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  a {
+    font-size: 13px;
+    color: $ink-3;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+.muted {
+  color: $ink-3;
+}
+
+.accent {
+  color: $pink;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: $pink;
+  color: $white;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.card {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 16px;
+}
+
+.notice {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $radius-s;
+  background: $surface;
+  font-size: 13px;
+  color: $ink-2;
+  line-height: 1.55;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 48px 24px;
+  color: $ink-3;
+
+  h3 {
+    color: $black;
+    font-weight: 500;
+    font-size: 16px;
+  }
+}

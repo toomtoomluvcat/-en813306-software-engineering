@@ -1,0 +1,47 @@
+// โทนสี 60 / 30 / 10 : ขาว 60% · ดำ 30% · ชมพู 10%
+$white: #ffffff;
+$black: #141414;
+$pink: #ff3d81;
+
+$pink-soft: #ffe8f0;
+$ink-2: #4a4a4a;
+$ink-3: #8a8a8a;
+$line: #ececec;
+$surface: #f6f6f6;
+
+$success: #1f9d55;
+$warning: #e08a00;
+$danger: #e5484d;
+
+$radius-s: 8px;
+$radius: 14px;
+$radius-l: 22px;
+
+$nav-h: 68px;
+$top-h: 56px;
+$app-max: 480px;
+
+$shadow: 0 6px 24px rgba(20, 20, 20, 0.08);
+
+@mixin press {
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin line-clamp($n) {
+  display: -webkit-box;
+  -webkit-line-clamp: $n;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
