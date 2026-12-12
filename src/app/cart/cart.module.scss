@@ -1,0 +1,161 @@
+@use "tokens" as *;
+
+.page {
+  padding-bottom: 200px;
+}
+
+.success {
+  color: $pink;
+}
+
+.shop {
+  padding: 12px 16px;
+  border-bottom: 8px solid $surface;
+}
+
+.shopName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+}
+
+.thumb {
+  position: relative;
+  width: 80px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: $radius-s;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-right: 24px;
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.itemName {
+  @include line-clamp(2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.itemFoot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid $line;
+  border-radius: 999px;
+
+  button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+
+  span {
+    min-width: 24px;
+    text-align: center;
+    font-size: 14px;
+  }
+}
+
+.remove {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  color: $ink-3;
+}
+
+.pay {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1.5px solid $black;
+  border-radius: $radius;
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.methodCheck {
+  color: $pink;
+}
+
+.summary {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 100%;
+  max-width: $app-max;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: $white;
+  border-top: 1px solid $line;
+}
+
+.lines {
+  margin-bottom: 10px;
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: $ink-2;
+  }
+}
+
+.total {
+  margin-top: 4px;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: $black !important;
+}

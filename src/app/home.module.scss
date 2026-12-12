@@ -1,0 +1,264 @@
+@use "tokens" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: $top-h;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+  background: rgba($white, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  span {
+    color: $pink;
+  }
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+}
+
+.hello {
+  padding: 4px 16px 12px;
+
+  p {
+    font-size: 14px;
+    color: $ink-3;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.search {
+  @include press;
+  margin: 0 16px 16px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: $surface;
+  color: $ink-3;
+  font-size: 14px;
+}
+
+.searchEnd {
+  margin-left: auto;
+  color: $black;
+}
+
+.banners {
+  @include hide-scrollbar;
+  display: flex;
+  gap: 12px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+}
+
+.banner {
+  position: relative;
+  flex: 0 0 86%;
+  aspect-ratio: 16 / 10;
+  border-radius: $radius-l;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: $black;
+
+  img {
+    object-fit: cover;
+    opacity: 0.78;
+  }
+}
+
+.bannerText {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px;
+  color: $white;
+  background: linear-gradient(transparent, rgba($black, 0.75));
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+}
+
+.bannerCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: $pink;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 20px 16px 8px;
+}
+
+.feature {
+  @include press;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: $radius;
+  border: 1px solid $line;
+
+  strong {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 6px;
+  }
+
+  small {
+    font-size: 11px;
+    color: $ink-3;
+    line-height: 1.35;
+  }
+}
+
+.featureIcon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: $black;
+  color: $pink;
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 16px;
+}
+
+.cat {
+  @include press;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  text-align: center;
+
+  > span {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $surface;
+  }
+}
+
+.block {
+  padding-top: 20px;
+}
+
+.rail {
+  @include hide-scrollbar;
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 12px;
+  padding: 0 16px;
+}
+
+.customCta {
+  @include press;
+  margin: 24px 16px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: $radius-l;
+  background: $black;
+  color: $white;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  p {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  > span {
+    color: $pink;
+  }
+}
+
+.shop {
+  @include press;
+  width: 150px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  small {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: $ink-3;
+  }
+}
+
+.shopCover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}

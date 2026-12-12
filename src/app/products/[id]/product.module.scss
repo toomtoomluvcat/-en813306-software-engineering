@@ -1,0 +1,305 @@
+@use "tokens" as *;
+
+.page {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: $surface;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.info {
+  padding: 16px 16px 4px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  s {
+    color: $ink-3;
+    font-size: 14px;
+  }
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: $ink-3;
+}
+
+.tryOn {
+  @include press;
+  margin: 12px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: $radius;
+  background: $black;
+  color: $white;
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  small {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
+
+.tryOnIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: $pink;
+}
+
+.section {
+  padding: 20px 16px 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 13px;
+  }
+}
+
+.h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.link {
+  font-size: 13px;
+  color: $pink;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size {
+  @include press;
+  position: relative;
+  min-width: 56px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: $radius-s;
+  border: 1.5px solid $line;
+  font-weight: 500;
+}
+
+.sizeOn {
+  border-color: $black;
+  background: $black;
+  color: $white;
+}
+
+.sizeOut {
+  color: $ink-3;
+  border-style: dashed;
+
+  &.sizeOn {
+    background: $white;
+    color: $black;
+    border-color: $pink;
+    border-style: solid;
+  }
+}
+
+.pinIcon {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  color: $pink;
+}
+
+.pinBox {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: $radius;
+  background: $pink-soft;
+
+  div {
+    flex: 1;
+  }
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 12px;
+    color: $ink-2;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+
+  th {
+    font-weight: 500;
+    color: $ink-3;
+    padding: 8px 4px;
+    border-bottom: 1px solid $line;
+  }
+
+  td {
+    padding: 8px 4px;
+    border-bottom: 1px solid $line;
+  }
+
+  td:first-child {
+    font-weight: 600;
+  }
+}
+
+.desc {
+  font-size: 14px;
+  color: $ink-2;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 6px 12px;
+  margin-top: 12px;
+  font-size: 13px;
+
+  dt {
+    color: $ink-3;
+  }
+}
+
+.shop {
+  @include press;
+  margin: 20px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  div:nth-child(2) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 12px;
+    color: $ink-3;
+  }
+}
+
+.shopAvatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.rail {
+  @include hide-scrollbar;
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+}
+
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 100%;
+  max-width: $app-max;
+  display: grid;
+  grid-template-columns: 48px 48px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: $white;
+  border-top: 1px solid $line;
+
+  :global(.btn) {
+    padding: 0 8px;
+  }
+}
+
+.barIcon {
+  @include press;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: $ink-2;
+}
+
+.favOn {
+  color: $pink;
+}

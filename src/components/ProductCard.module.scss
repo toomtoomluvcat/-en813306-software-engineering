@@ -1,0 +1,126 @@
+@use "tokens" as *;
+
+.card {
+  @include press;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wide {
+  width: 156px;
+  flex-shrink: 0;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: $radius;
+  overflow: hidden;
+  background: $surface;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.discount {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: $black;
+  color: $white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba($white, 0.92);
+  color: $black;
+}
+
+.favOn {
+  color: $pink;
+}
+
+.tryTag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba($black, 0.75);
+  color: $white;
+  font-size: 10px;
+
+  span {
+    color: $pink;
+  }
+}
+
+.body {
+  padding: 8px 2px 0;
+}
+
+.shop {
+  font-size: 11px;
+  color: $ink-3;
+}
+
+.name {
+  @include line-clamp(2);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  min-height: 2.8em;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.full {
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: $ink-3;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+.star {
+  color: $black;
+}
+
+.pinHint {
+  color: $pink;
+}

@@ -1,0 +1,76 @@
+@use "tokens" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 8px 16px;
+  background: $white;
+}
+
+.search {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: $surface;
+  color: $ink-3;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 15px;
+    color: $black;
+  }
+
+  button {
+    display: grid;
+    color: $ink-3;
+  }
+}
+
+.chips {
+  @include hide-scrollbar;
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px 8px;
+  overflow-x: auto;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+
+  select {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid $line;
+    background: $white;
+    font-size: 13px;
+  }
+}
+
+.count {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 12px;
+  padding: 0 16px 24px;
+}
