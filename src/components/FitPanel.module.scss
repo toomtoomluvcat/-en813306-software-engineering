@@ -1,0 +1,132 @@
+@use "tokens" as *;
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verdict {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: $radius;
+
+  strong {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  p {
+    font-size: 13px;
+    color: $ink-2;
+  }
+}
+
+.vGood {
+  background: rgba($success, 0.08);
+  > span {
+    color: $success;
+  }
+}
+
+.vWarn {
+  background: $pink-soft;
+  > span {
+    color: $pink;
+  }
+}
+
+.vBad {
+  background: $surface;
+  > span {
+    color: $black;
+  }
+}
+
+.waiting {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.list {
+  list-style: none;
+  border: 1px solid $line;
+  border-radius: $radius;
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid $line;
+  }
+
+  .isBest {
+    background: $surface;
+  }
+}
+
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  position: relative;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.sizeLabel {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12px;
+}
+
+.status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.out {
+  position: absolute;
+  top: 4px;
+  left: 40px;
+  font-size: 10px;
+  color: $pink;
+}
+
+.good {
+  color: $success;
+}
+
+.warn {
+  color: $warning;
+}
+
+.bad {
+  color: $danger;
+}
+
+.neutral {
+  color: $ink-3;
+}
+
+.foot {
+  font-size: 11px;
+  color: $ink-3;
+}

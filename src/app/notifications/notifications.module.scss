@@ -1,0 +1,88 @@
+@use "tokens" as *;
+
+.readAll {
+  padding: 0 8px;
+  font-size: 13px;
+  color: $pink;
+}
+
+.list {
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid $line;
+}
+
+.unread {
+  background: rgba($pink, 0.05);
+
+  strong::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: $pink;
+    vertical-align: middle;
+  }
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $surface;
+}
+
+.restock {
+  background: $pink;
+  color: $white;
+}
+
+.offer,
+.order {
+  background: $black;
+  color: $white;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 13px;
+    color: $ink-2;
+    line-height: 1.45;
+  }
+
+  small {
+    font-size: 11px;
+    color: $ink-3;
+  }
+}
+
+.thumb {
+  position: relative;
+  width: 56px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: $radius-s;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
