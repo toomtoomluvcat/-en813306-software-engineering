@@ -1,0 +1,86 @@
+@use "tokens" as *;
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    border-radius: $radius-s;
+    border: 1px solid $line;
+    font-size: 13px;
+  }
+
+  .on {
+    background: $black;
+    border-color: $black;
+    color: $white;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+
+  @media (min-width: 900px) {
+    grid-column: auto;
+  }
+}
+
+.error {
+  font-size: 13px;
+  color: $danger;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.clash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: $radius-s;
+  background: $pink-soft;
+  font-size: 13px;
+
+  button {
+    font-weight: 500;
+    text-decoration: underline;
+  }
+}

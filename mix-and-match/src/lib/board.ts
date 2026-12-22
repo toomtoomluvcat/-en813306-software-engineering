@@ -7,6 +7,8 @@ export interface Offer {
   shopId: string;
   price: number;
   days: number;
+  /** จำนวนวันที่ใช้ตัดจริง (ร้านระบุ ใช้วางคิวงาน) */
+  workDays?: number;
   message: string;
   createdAt: number;
   accepted?: boolean;
@@ -31,6 +33,7 @@ export interface CustomPost {
   targetShopId?: string;
   offers: Offer[];
   status: "open" | "accepted";
+  acceptedAt?: number;
   createdAt: number;
 }
 

@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import ui from "@/components/admin/admin-ui.module.scss";
+import { useSchedule } from "@/components/admin/useSchedule";
 import { Icon } from "@/components/Icon";
 import { type CustomPost, MODE_LABEL } from "@/lib/board";
 import { getShop } from "@/lib/data";
 import { baht, timeAgo } from "@/lib/format";
+import { earliestStart, formatDay } from "@/lib/schedule";
 import { useApp } from "@/lib/store";
 import styles from "./requests.module.scss";
 
@@ -73,9 +75,16 @@ function RequestCard({ post }: { post: CustomPost }) {
   const [open, setOpen] = useState(false);
   const [price, setPrice] = useState(String(Math.round((post.budgetMin + post.budgetMax) / 20) * 10));
   const [days, setDays] = useState(String(post.deadlineDays));
+  const [work, setWork] = useState(String(Math.min(5, post.deadlineDays)));
   const [message, setMessage] = useState("");
+  const schedule = useSchedule();
   const lowest = post.offers.length ? Math.min(...post.offers.map((o) => o.price)) : null;
-  const valid = Number(price) > 0 && Number(days) > 0 && message.trim().length >= 5;
+  // เทียบกับคิวงาน: ต้องใช้อย่างน้อยกี่วันนับจากวันนี้ถึงจะตัดเสร็จ
+  const workDays = Number(work);
+  const slot = schedule && workDays > 0 ? earliestStart(schedule.jobs, schedule.now, workDays, schedule.cap, schedule.now) : null;
+  const needDays = schedule && slot !== null ? slot + workDays - 1 - schedule.now : 0;
+  const tooFast = Number(days) < needDays;
+  const valid = Number(price) > 0 && Number(days) > 0 && workDays > 0 && message.trim().length >= 5;
 
   return (
     <article className={`${ui.card} ${styles.card}`}>
@@ -128,6 +137,11 @@ function RequestCard({ post }: { post: CustomPost }) {
               : post.status === "accepted"
                 ? "ลูกค้าเลือกร้านอื่นแล้ว"
                 : `เสนอไปแล้ว ${baht(mine.price)} · ${mine.days} วัน`}
+            {mine.accepted && (
+              <Link href="/admin/schedule" className={ui.linkBtn}>
+                ดูตารางงาน
+              </Link>
+            )}
           </div>
         ) : open ? (
           <div className={styles.form}>
@@ -137,10 +151,28 @@ function RequestCard({ post }: { post: CustomPost }) {
                 <input className="input" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} />
               </label>
               <label className="field">
-                <span>ทำเสร็จใน (วัน)</span>
+                <span>ใช้เวลาตัดจริง (วัน)</span>
+                <input className="input" inputMode="numeric" value={work} onChange={(e) => setWork(e.target.value.replace(/\D/g, "").slice(0, 3))} />
+              </label>
+              <label className="field">
+                <span>สัญญาส่งภายใน (วัน)</span>
                 <input className="input" inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))} />
               </label>
             </div>
+            {schedule && slot !== null && (
+              <div className={`${styles.queue} ${tooFast ? styles.queueWarn : ""}`} role="status">
+                <strong>{tooFast ? "เสี่ยงตัดไม่ทัน" : "คิวว่างพอ ทำทัน"}</strong>
+                <span>
+                  เริ่มได้ {slot === schedule.now ? "วันนี้" : formatDay(slot)} เสร็จเร็วสุด {formatDay(slot + workDays - 1)}
+                  {needDays > post.deadlineDays && ` · เกินที่ลูกค้าต้องการ (${post.deadlineDays} วัน) ควรคุยกับลูกค้าก่อน`}
+                </span>
+                {tooFast && (
+                  <button type="button" onClick={() => setDays(String(needDays))}>
+                    เปลี่ยนเป็นส่งภายใน {needDays} วัน
+                  </button>
+                )}
+              </div>
+            )}
             <label className="field">
               <span>ข้อความถึงลูกค้า</span>
               <textarea
@@ -159,7 +191,7 @@ function RequestCard({ post }: { post: CustomPost }) {
                 className="btn btn-accent btn-sm"
                 disabled={!valid}
                 onClick={() => {
-                  addOffer(post.id, { shopId: adminShopId, price: Number(price), days: Number(days), message: message.trim() });
+                  addOffer(post.id, { shopId: adminShopId, price: Number(price), days: Number(days), workDays, message: message.trim() });
                   showToast("ส่งข้อเสนอให้ลูกค้าแล้ว");
                 }}
               >
