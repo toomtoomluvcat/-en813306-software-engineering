@@ -195,7 +195,7 @@ $bp: 900px;
   height: calc(#{$nav-h} + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: $white;
   border-top: 1px solid $line;
 

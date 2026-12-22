@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin", label: "ภาพรวม", icon: "chart-line-up" },
   { href: "/admin/products", label: "สินค้า & สต็อก", short: "สินค้า", icon: "package" },
   { href: "/admin/requests", label: "คำขอออกแบบ", short: "คำขอ", icon: "magic-wand" },
+  { href: "/admin/schedule", label: "ตารางงาน", short: "ตาราง", icon: "calendar-dots" },
   { href: "/admin/sales", label: "บันทึกยอดขาย", short: "ยอดขาย", icon: "receipt" },
 ];
 

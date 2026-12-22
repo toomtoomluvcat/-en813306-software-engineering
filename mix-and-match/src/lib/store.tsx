@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { type CustomPost, type Offer, seedPosts } from "./board";
 import { getProduct, type Product, shops } from "./data";
 import type { Body } from "./fit";
+import { type Job, seedJobs } from "./schedule";
 
 export interface CartItem {
   productId: string;
@@ -61,6 +62,10 @@ interface Persisted {
   /** สต็อกที่ร้านเติมเพิ่ม key = `${productId}|${size}` */
   restocks: Record<string, number>;
   sales: SaleRecord[];
+  /** ตารางงานตัดเย็บของร้าน */
+  jobs: Job[];
+  /** จำนวนงานที่แต่ละร้านทำพร้อมกันได้ key = shopId */
+  capacity: Record<string, number>;
   cart: CartItem[];
   favorites: string[];
   pins: SizePin[];
@@ -78,6 +83,8 @@ const empty = (): Persisted => ({
   adminShopId: "mint-closet",
   restocks: {},
   sales: [],
+  jobs: [],
+  capacity: {},
   cart: [],
   favorites: [],
   pins: [],
@@ -102,6 +109,7 @@ const seeded = (): Persisted => ({
     },
   ],
   posts: seedPosts(),
+  jobs: seedJobs(),
 });
 
 interface Store extends Persisted {
@@ -145,6 +153,10 @@ interface Store extends Persisted {
   addOffer: (postId: string, offer: Omit<Offer, "id" | "createdAt">) => void;
   recordSale: (s: Omit<SaleRecord, "id" | "createdAt">) => void;
   removeSale: (id: string) => void;
+  /** เพิ่มงาน (ไม่มี id) หรือบันทึกทับงานเดิม */
+  saveJob: (j: Omit<Job, "id"> & { id?: string }) => void;
+  removeJob: (id: string) => void;
+  setCapacity: (shopId: string, n: number) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -161,7 +173,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- โหลดค่าจาก localStorage หลัง hydrate
-      setState(raw ? { ...empty(), ...JSON.parse(raw) } : seeded());
+      setState(raw ? { ...empty(), jobs: seedJobs(), ...JSON.parse(raw) } : seeded());
     } catch {
       /* ข้อมูลเสีย ใช้ค่าเริ่มต้น */
     }
@@ -335,6 +347,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((s) => ({ ...s, sales: s.sales.filter((x) => x.id !== id) }));
   }, []);
 
+  const saveJob = useCallback((j: Omit<Job, "id"> & { id?: string }) => {
+    const job: Job = { ...j, id: j.id ?? "j-" + uid() };
+    setState((s) => ({ ...s, jobs: [...s.jobs.filter((x) => x.id !== job.id), job] }));
+  }, []);
+
+  const removeJob = useCallback((id: string) => {
+    setState((s) => ({ ...s, jobs: s.jobs.filter((x) => x.id !== id) }));
+  }, []);
+
+  const setCapacity = useCallback((shopId: string, n: number) => {
+    setState((s) => ({ ...s, capacity: { ...s.capacity, [shopId]: n } }));
+  }, []);
+
   const markAllRead = useCallback(() => {
     setState((s) => ({ ...s, notifications: s.notifications.map((n) => ({ ...n, read: true })) }));
   }, []);
@@ -400,7 +425,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ...s,
       posts: s.posts.map((x) =>
         x.id === postId
-          ? { ...x, status: "accepted", offers: x.offers.map((o) => ({ ...o, accepted: o.id === offerId })) }
+          ? { ...x, status: "accepted", acceptedAt: Date.now(), offers: x.offers.map((o) => ({ ...o, accepted: o.id === offerId })) }
           : x,
       ),
     }));
@@ -451,8 +476,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       addOffer,
       recordSale,
       removeSale,
+      saveJob,
+      removeJob,
+      setCapacity,
     }),
-    [state, ready, body, personPhoto, addToCart, updateQty, removeFromCart, checkout, toggleFavorite, isPinned, togglePin, simulateRestock, markAllRead, markRead, createPost, acceptOffer, deletePost, grantConsent, deleteMyData, toast, showToast, setAdminShop, live, restockSize, addOffer, recordSale, removeSale],
+    [state, ready, body, personPhoto, addToCart, updateQty, removeFromCart, checkout, toggleFavorite, isPinned, togglePin, simulateRestock, markAllRead, markRead, createPost, acceptOffer, deletePost, grantConsent, deleteMyData, toast, showToast, setAdminShop, live, restockSize, addOffer, recordSale, removeSale, saveJob, removeJob, setCapacity],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

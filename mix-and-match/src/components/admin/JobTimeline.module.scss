@@ -1,0 +1,209 @@
+@use "tokens" as *;
+
+$label-w: 128px;
+$label-w-lg: 220px;
+
+.scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.inner {
+  min-width: calc(#{$label-w} + var(--days) * 34px);
+
+  @media (min-width: 900px) {
+    min-width: calc(#{$label-w-lg} + var(--days) * 28px);
+  }
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: $label-w 1fr;
+  width: 100%;
+  border-bottom: 1px solid $line;
+
+  @media (min-width: 900px) {
+    grid-template-columns: $label-w-lg 1fr;
+  }
+}
+
+.corner,
+.label {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: $white;
+  border-right: 1px solid $line;
+}
+
+.corner {
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 8px 6px 0;
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 8px 8px 0;
+  text-align: left;
+
+  strong {
+    @include line-clamp(2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  small {
+    font-size: 11px;
+    color: $ink-2;
+  }
+
+  .lateText {
+    color: $danger;
+    font-weight: 500;
+  }
+}
+
+.row {
+  min-height: 60px;
+
+  &:hover .label,
+  &.selected .label {
+    background: $surface;
+  }
+
+  &.selected .label {
+    box-shadow: inset 3px 0 $pink;
+    padding-left: 10px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $pink;
+    outline-offset: -2px;
+  }
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--days), 1fr);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-size: 10px;
+    color: $ink-3;
+  }
+}
+
+.weekend {
+  background: $surface;
+}
+
+.today {
+  background: $pink-soft;
+  font-weight: 600;
+}
+
+.bar,
+.tail {
+  position: absolute;
+  top: 50%;
+  height: 28px;
+  transform: translateY(-50%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: $radius-s;
+  border: 1px solid $black;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+
+  > span:first-child {
+    flex-shrink: 0;
+  }
+}
+
+.queued {
+  background: $white;
+  color: $black;
+}
+
+.making {
+  background: $black;
+  color: $white;
+}
+
+.checking {
+  background: $ink-2;
+  border-color: $ink-2;
+  color: $white;
+}
+
+.done {
+  background: $line;
+  border-color: $line;
+  color: $ink-2;
+}
+
+.tail {
+  height: 12px;
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(45deg, $danger 0 4px, rgba($danger, 0.45) 4px 8px);
+}
+
+.hidden {
+  margin-top: 12px;
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.load {
+  composes: head;
+
+  .label {
+    font-size: 12px;
+    color: $ink-2;
+  }
+
+  .day {
+    min-height: 34px;
+  }
+
+  .full {
+    font-weight: 600;
+    box-shadow: inset 0 -3px $black;
+  }
+
+  .over {
+    font-weight: 600;
+    color: $danger;
+    box-shadow: inset 0 -3px $danger;
+  }
+}
+
+.legend {
+  margin-top: 12px;
+  font-size: 12px;
+  color: $ink-2;
+}
