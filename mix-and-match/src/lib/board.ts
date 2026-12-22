@@ -39,6 +39,9 @@ export const MODE_LABEL: Record<PostMode, string> = {
   bid: "เปิดประมูล",
 };
 
+/** ลิงก์หน้ากระทู้ — ใช้ query เพราะ id เกิดในเบราว์เซอร์ จึงสร้างหน้าแบบ static ล่วงหน้าไม่ได้ */
+export const postHref = (id: string) => `/board/post?id=${encodeURIComponent(id)}`;
+
 const H = 3600_000;
 const now = () => Date.now();
 

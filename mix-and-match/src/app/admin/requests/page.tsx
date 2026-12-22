@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ui from "@/components/admin/admin-ui.module.scss";
 import { Icon } from "@/components/Icon";
-import { type CustomPost, MODE_LABEL } from "@/lib/board";
+import { type CustomPost, MODE_LABEL, postHref } from "@/lib/board";
 import { getShop } from "@/lib/data";
 import { baht, timeAgo } from "@/lib/format";
 import { useApp } from "@/lib/store";
@@ -170,7 +170,7 @@ function RequestCard({ post }: { post: CustomPost }) {
           </div>
         ) : (
           <div className={styles.actions}>
-            <Link href={`/board/${post.id}`} target="_blank" className="btn btn-ghost btn-sm">
+            <Link href={postHref(post.id)} target="_blank" className="btn btn-ghost btn-sm">
               ดูกระทู้
             </Link>
             <button className="btn btn-primary btn-sm" onClick={() => setOpen(true)} disabled={post.status !== "open"}>

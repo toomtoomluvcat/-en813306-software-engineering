@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { HeaderActions } from "@/components/TopBar";
-import { MODE_LABEL } from "@/lib/board";
+import { MODE_LABEL, postHref } from "@/lib/board";
 import { getShop } from "@/lib/data";
 import { baht, timeAgo } from "@/lib/format";
 import { useApp } from "@/lib/store";
@@ -60,7 +60,7 @@ export default function BoardPage() {
             const lowest = p.offers.length ? Math.min(...p.offers.map((o) => o.price)) : null;
             return (
               <li key={p.id}>
-                <Link href={`/board/${p.id}`} className={styles.post}>
+                <Link href={postHref(p.id)} className={styles.post}>
                   <div className={styles.thumb}>
                     <Image src={p.image} alt="" fill sizes="96px" />
                     <span className={`ai-tag ${styles.thumbTag}`}>AI</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { type CustomPost, type Offer, seedPosts } from "./board";
+import { type CustomPost, type Offer, postHref, seedPosts } from "./board";
 import { getProduct, type Product, shops } from "./data";
 import type { Body } from "./fit";
 
@@ -319,7 +319,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           kind: "offer",
           title: `${shop?.name ?? "ร้านค้า"} เสนอรับทำชุดของคุณ`,
           body: `฿${o.price.toLocaleString()} · เสร็จใน ${o.days} วัน — "${post.title}"`,
-          href: `/board/${postId}`,
+          href: postHref(postId),
           image: post.image,
         });
       }
@@ -383,7 +383,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               kind: "offer",
               title: `${shop.name} เสนอรับทำชุดของคุณ`,
               body: `฿${offer.price.toLocaleString()} · เสร็จใน ${offer.days} วัน — "${post.title}"`,
-              href: `/board/${post.id}`,
+              href: postHref(post.id),
               image: post.image,
             });
           },

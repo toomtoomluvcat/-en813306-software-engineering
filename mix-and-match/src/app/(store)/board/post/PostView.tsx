@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { PortfolioViewer } from "@/components/PortfolioViewer";
@@ -14,7 +14,7 @@ import { useApp } from "@/lib/store";
 import styles from "./post.module.scss";
 
 export function PostView() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id");
   const router = useRouter();
   const { posts, ready, acceptOffer, deletePost, showToast } = useApp();
   const post = posts.find((p) => p.id === id);

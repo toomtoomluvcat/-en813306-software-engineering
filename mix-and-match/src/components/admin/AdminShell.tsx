@@ -73,7 +73,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 }
 
 function NavLinks({ className, badge, short }: { className: string; badge: number; short?: boolean }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1"); // ตัด / ท้าย (static export ใช้ trailingSlash)
   return (
     <nav className={className} aria-label="เมนูหลังร้าน">
       {NAV.map((n) => {

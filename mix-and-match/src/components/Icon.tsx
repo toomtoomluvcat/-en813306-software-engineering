@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { asset } from "@/lib/asset";
 import styles from "./Icon.module.scss";
 
 export type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
@@ -19,7 +20,7 @@ interface Props {
  * ใช้ CSS mask จึงเปลี่ยนสีตาม `color` ของ parent ได้ (currentColor)
  */
 export function Icon({ name, weight = "regular", size = 24, className, style, label }: Props) {
-  const url = `url(/icons/${weight}/${name}.svg)`;
+  const url = `url(${asset(`/icons/${weight}/${name}.svg`)})`;
   return (
     <span
       role={label ? "img" : undefined}
