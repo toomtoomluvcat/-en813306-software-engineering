@@ -10,6 +10,7 @@ import { FitPanel } from "@/components/FitPanel";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
 import { generateTryOn } from "@/lib/ai";
+import { asset } from "@/lib/asset";
 import { getProduct, type Product, products, tryOnModels } from "@/lib/data";
 import { baht } from "@/lib/format";
 import { summarizeFit } from "@/lib/fit";
@@ -124,7 +125,7 @@ export function TryOnView() {
           <button className={`${styles.person} ${personPhoto && !model ? styles.on : ""}`} onClick={chooseOwnPhoto}>
             {personPhoto ? (
               // eslint-disable-next-line @next/next/no-img-element -- data URL ของผู้ใช้ อยู่ในเบราว์เซอร์เท่านั้น
-              <img src={personPhoto} alt="รูปของฉัน" />
+              <img src={asset(personPhoto)} alt="รูปของฉัน" />
             ) : (
               <span className={styles.upload}>
                 <Icon name="camera-plus" weight="light" size={30} />
@@ -207,10 +208,10 @@ export function TryOnView() {
         <section className={styles.section} ref={resultRef}>
           <div className={styles.result}>
             {/* eslint-disable-next-line @next/next/no-img-element -- รูปคนอาจเป็น data URL */}
-            <img src={result.person} alt="ภาพลองชุด" className={styles.resultPerson} />
+            <img src={asset(result.person)} alt="ภาพลองชุด" className={styles.resultPerson} />
             {result.items.map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.id} src={p.image} alt="" className={`${styles.garment} ${styles[slotOf(p)]}`} />
+              <img key={p.id} src={asset(p.image)} alt="" className={`${styles.garment} ${styles[slotOf(p)]}`} />
             ))}
             <span className={styles.aiLabel}>
               <Icon name="sparkle" weight="fill" size={12} /> ภาพจำลองโดยใช้ปัญญาประดิษฐ์ (AI)

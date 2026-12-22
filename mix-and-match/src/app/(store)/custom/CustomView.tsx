@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
 import { generateDesigns } from "@/lib/ai";
-import type { PostMode } from "@/lib/board";
+import { type PostMode, postHref } from "@/lib/board";
 import { shops } from "@/lib/data";
 import { useApp } from "@/lib/store";
 import styles from "./custom.module.scss";
@@ -79,7 +79,7 @@ export function CustomView() {
       targetShopId: target === "all" ? undefined : target,
     });
     showToast(target === "all" ? "โพสต์แล้ว รอร้านค้าเสนอราคา" : "ส่งแบบให้ร้านแล้ว");
-    router.push(`/board/${post.id}`);
+    router.push(postHref(post.id));
   };
 
   return (

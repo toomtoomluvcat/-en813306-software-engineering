@@ -32,7 +32,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 function BottomNav() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1"); // ตัด / ท้าย (static export ใช้ trailingSlash)
   const showNav = NAV_ROUTES.includes(pathname) || pathname.startsWith("/shops/");
   if (!showNav) return null;
 
